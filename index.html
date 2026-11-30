@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrossWAM</title>
+  <meta name="description" content="CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation. A world-action model that transfers to unseen robots and unseen camera poses without target demonstrations.">
+  <meta property="og:title" content="CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation">
+  <meta property="og:description" content="Zero-shot transfer of a world-action model across robot embodiments and camera viewpoints.">
+  <meta property="og:image" content="static/images/pipeline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- ============ Hero ============ -->
+<header class="hero">
+  <div class="container">
+    <h1><span class="name">CrossWAM</span></h1>
+    <p class="subtitle">Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation</p>
+
+    <!-- TODO: fill in authors / affiliations after the anonymity period -->
+    <div class="authors">
+      <span><a href="#">Author One</a><sup>1</sup></span>
+      <span><a href="#">Author Two</a><sup>1</sup></span>
+      <span><a href="#">Author Three</a><sup>2</sup></span>
+    </div>
+    <div class="affil"><sup>1</sup>Affiliation One &nbsp; <sup>2</sup>Affiliation Two</div>
+
+    <div class="links">
+      <!-- TODO: replace href="#" with the paper (arXiv) / code links and drop class "disabled" -->
+      <a class="btn disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper
+      </a>
+      <a class="btn disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code (coming soon)
+      </a>
+      <a class="btn" href="#videos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Videos
+      </a>
+    </div>
+  </div>
+</header>
+<!-- ============ Teaser ============ -->
+<section>
+  <div class="container">
+    <div class="teaser-grid">
+      <div class="teaser-main">
+        <video src="static/videos/White_ARX_train.mp4" poster="static/videos/White_ARX_train.jpg" autoplay muted loop playsinline aria-label="Whiteboard wiping: CrossWAM on the source ARX robot under the training camera"></video>
+        <span class="vlabel">Train setting &middot; ARX, training camera</span>
+      </div>
+      <div class="teaser-side">
+        <div class="teaser-cell">
+          <video src="static/videos/White_Piper_lowered.mp4" poster="static/videos/White_Piper_lowered.jpg" autoplay muted loop playsinline aria-label="Whiteboard wiping: CrossWAM on the unseen Piper robot with a lowered camera"></video>
+          <span class="vlabel unseen">Unseen Piper &middot; lowered camera</span>
+        </div>
+        <div class="teaser-cell">
+          <video src="static/videos/White_Piper_raised.mp4" poster="static/videos/White_Piper_raised.jpg" autoplay muted loop playsinline aria-label="Whiteboard wiping: CrossWAM on the unseen Piper robot with a raised camera"></video>
+          <span class="vlabel unseen">Unseen Piper &middot; raised camera</span>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Trained only on <b>ARX</b> under one camera (left), CrossWAM runs frozen on the <b>unseen Piper</b> robot at two <b>unseen camera heights</b> (right). No target demos, no fine-tuning. 2&times; speed.</p>
+  </div>
+</section>
+
+<!-- ============ Abstract ============ -->
+<section class="alt">
+  <div class="container narrow">
+    <h2>Abstract</h2>
+    <p>Robot policies are usually fine-tuned for one fixed robot and camera, and break when either changes. We study <b>zero-shot cross-embodiment transfer</b>: a policy trained on a single robot must control unseen robots under unseen camera poses, with no target demonstrations. How a task unfolds is largely robot-independent, so CrossWAM builds on a world-action model with three components: an <b>embodiment-agnostic imagined future</b> that inpaints away the source arm and keeps only a gripper trace; an <b>imagination&ndash;observation refiner</b> that compares the imagined future with the real post-action observation and corrects the remaining actions; and <b>asynchronous denoising</b> that cuts first-video latency by 48.5%. CrossWAM improves success by up to 22.1% on RoboTwin 2.0 and transfers on two real robot platforms.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num">+22.1%</div><div class="lbl">success over the strongest prior method on RoboTwin 2.0 (unseen ARX, shifted camera)</div></div>
+      <div class="stat"><div class="num">48.5%</div><div class="lbl">lower first-video latency with asynchronous denoising (559 &rarr; 288 ms)</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">target-robot demonstrations or fine-tuning steps</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Motivation ============ -->
+<section>
+  <div class="container">
+    <h2>Closing the Loop Inside a Chunk</h2>
+    <div class="narrow" style="margin:0 auto">
+      <p>A conventional VLA or WAM predicts an action chunk and executes it open loop. When the robot or the camera changes, the same world state projects to different pixels and the predicted actions are systematically biased, yet nothing inside the chunk notices. CrossWAM keeps the imagined future at inference and uses it as a <b>reference</b>: after part of the chunk is executed, a refiner compares the imagination with the real observation and corrects the remaining actions.</p>
+    </div>
+    <figure>
+      <img src="static/images/motivation.png" alt="Comparison of open-loop VLA/WAM execution versus CrossWAM, where a refiner uses video prediction and the post-action observation to correct actions within a chunk" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Method ============ -->
+<section class="alt">
+  <div class="container">
+    <h2>Method</h2>
+    <div class="components">
+      <div class="comp"><span class="idx">1</span><h4>Embodiment-agnostic future</h4><p>The source robot is masked via its URDF, removed with video inpainting, and replaced by a canonical gripper trace. The imagined future encodes task dynamics, not arm appearance.</p></div>
+      <div class="comp"><span class="idx">2</span><h4>Imagination&ndash;observation refiner</h4><p>After executing part of a chunk, the refiner compares the imagined frame with the real observation and predicts a per-arm world-frame translation offset for the unexecuted actions.</p></div>
+      <div class="comp"><span class="idx">3</span><h4>Asynchronous denoising</h4><p>Near-future video latents are denoised twice as fast as far-future ones, so the refiner can start working before the whole future is generated.</p></div>
+    </div>
+    <figure>
+      <img src="static/images/pipeline.jpg" alt="CrossWAM pipeline: training-time construction of embodiment-agnostic future targets, and deployment-time closed-loop control with the world-action model, asynchronous denoising and the imagination-observation refiner" loading="lazy">
+      <figcaption><b>CrossWAM pipeline.</b> During training, source demonstration videos are converted into embodiment-agnostic future targets. At deployment, the WAM predicts the imagined future and an action chunk; asynchronous denoising emits near-future actions early, and the refiner compares the imagined future with the observation to correct the unexecuted actions.</figcaption>
+    </figure>
+    <figure>
+      <img src="static/images/async_denoise.png" alt="Timeline of asynchronous denoising: video denoising stages, action denoising, VAE decoding, refiner calls, and robot execution overlapping in time" loading="lazy">
+      <figcaption><b>Asynchronous denoising and closed-loop deployment.</b> Near-future latents receive fewer denoising steps, so robot execution and refinement begin before all future frames are generated.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Real-world videos ============ -->
+<section id="videos">
+  <div class="container">
+    <h2>Real-Robot Rollouts</h2>
+    <p class="center muted narrow" style="margin:0 auto 20px">Policy trained on ARX only. Each video covers one cell of the real-world evaluation grid: 2 tasks &times; 2 embodiments &times; 2 camera poses.</p>
+    <div class="tabs" role="tablist" aria-label="Task">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="panel-pick" id="tab-pick">Pick-and-Place</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-white" id="tab-white">Whiteboard Wiping</button>
+    </div>
+    <div id="panel-pick" role="tabpanel" aria-labelledby="tab-pick" class="video-grid" data-task="Pick"></div>
+    <div id="panel-white" role="tabpanel" aria-labelledby="tab-white" class="video-grid" data-task="White" hidden></div>
+    <p class="note">All videos play at 2&times; speed and are otherwise unedited: no frames removed and no failed trials omitted.</p>
+    <figure style="margin-top:36px">
+      <img src="static/images/real.jpg" alt="Real-world setup: two tasks (pick-and-place, whiteboard wiping), two embodiments (ARX X5, Piper), and two camera viewpoints (lowered, raised)" loading="lazy">
+      <figcaption>Real-world evaluation axes: task, embodiment (source ARX X5 vs. unseen Piper), and camera viewpoint.</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ============ Real-world results ============ -->
+<section class="alt">
+  <div class="container">
+    <h2>Real-World Results</h2>
+    <p class="center muted">Success rate (%), 10 trials per condition. Fast-WAM is fine-tuned from the same pre-trained weights.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Method</th><th colspan="5">Pick-and-Place</th><th colspan="5">Whiteboard Wiping</th></tr>
+          <tr><th>ARX Train</th><th>ARX Raised</th><th>Piper Low.</th><th>Piper Rais.</th><th>Avg.</th><th>ARX Train</th><th>ARX Raised</th><th>Piper Low.</th><th>Piper Rais.</th><th>Avg.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fast-WAM (Pretrained)</td><td>90</td><td>70</td><td>50</td><td>60</td><td>67.5</td><td>50</td><td>30</td><td>20</td><td>20</td><td>30.0</td></tr>
+          <tr><td>CrossWAM w/o refiner</td><td>90</td><td>60</td><td>60</td><td>70</td><td>70.0</td><td>60</td><td>40</td><td>40</td><td>30</td><td>42.5</td></tr>
+          <tr class="ours"><td>CrossWAM (ours)</td><td>90</td><td>90</td><td>80</td><td>80</td><td>85.0<span class="gain">&uarr;17.5</span></td><td>50</td><td>50</td><td>40</td><td>40</td><td>45.0<span class="gain">&uarr;15.0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="center muted" style="font-size:.9rem">Progress metric: 81.2 &rarr; 93.1 on Pick-and-Place and 58.1 &rarr; 72.5 on Whiteboard Wiping. See the paper for the full table.</p>
+  </div>
+</section>
+
+<!-- ============ Simulation ============ -->
+<section>
+  <div class="container">
+    <h2>Simulation: RoboTwin 2.0</h2>
+    <p class="center muted">Randomized-scene success rate (%). Trained on Aloha-AgileX with the default camera; 50 tasks, 100 episodes per setting.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Method</th><th colspan="3">Aloha-AgileX (source)</th><th colspan="3">ARX (unseen)</th><th colspan="3">Franka (unseen)</th></tr>
+          <tr><th>Default</th><th>Raised</th><th>Lowered</th><th>Default</th><th>Raised</th><th>Lowered</th><th>Default</th><th>Raised</th><th>Lowered</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>&pi;<sub>0.5</sub></td><td>85.4</td><td>64.8</td><td>54.9</td><td>54.4</td><td>38.2</td><td>34.6</td><td>17.8</td><td>12.8</td><td>13.1</td></tr>
+          <tr><td>RotVLA</td><td>88.5</td><td>33.5</td><td>26.0</td><td>50.9</td><td>16.9</td><td>12.2</td><td>11.5</td><td>10.8</td><td>6.4</td></tr>
+          <tr><td>StarVLA-&alpha;</td><td>88.3</td><td>37.2</td><td>36.2</td><td>52.4</td><td>23.8</td><td>18.0</td><td>20.2</td><td>12.5</td><td>11.8</td></tr>
+          <tr><td>Hy-VLA</td><td>90.1</td><td>52.1</td><td>42.1</td><td>60.2</td><td>31.9</td><td>29.3</td><td>12.9</td><td>8.6</td><td>7.2</td></tr>
+          <tr class="sep"><td>Fast-WAM</td><td><b>91.8</b></td><td>57.2</td><td>54.0</td><td>53.9</td><td>29.2</td><td>33.2</td><td>22.4</td><td>14.6</td><td>13.7</td></tr>
+          <tr><td>LingBot-VA</td><td>91.5</td><td>48.7</td><td>40.9</td><td>64.5</td><td>39.8</td><td>34.6</td><td>3.9</td><td>3.4</td><td>3.2</td></tr>
+          <tr><td>X-WAM</td><td>90.7</td><td>70.4</td><td>63.9</td><td>43.6</td><td>33.2</td><td>34.3</td><td>17.0</td><td>13.5</td><td>13.5</td></tr>
+          <tr class="ours sep"><td>CrossWAM (ours)</td><td>91.5</td><td>81.1</td><td>72.0</td><td>71.2</td><td>60.7</td><td>56.7</td><td>33.0</td><td>26.4</td><td>28.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BibTeX ============ -->
+<section id="bibtex" class="alt">
+  <div class="container narrow">
+    <h2>BibTeX</h2>
+    <!-- TODO: update with the arXiv entry -->
+<pre><button class="copy" type="button" data-copy="bib">Copy</button><code id="bib">@article{crosswam2026,
+  title   = {CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation},
+  author  = {Anonymous},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Website template inspired by <a href="https://nerfies.github.io">Nerfies</a>.
+  </div>
+</footer>
+
+<script>
+  // Real-robot video grid: one entry per cell of the evaluation grid (Table 2).
+  const CONDITIONS = [
+    { robot: "ARX",   cam: "train",   label: "Training camera", unseen: false },
+    { robot: "ARX",   cam: "raised",  label: "Raised camera",   unseen: false },
+    { robot: "Piper", cam: "lowered", label: "Lowered camera",  unseen: true  },
+    { robot: "Piper", cam: "raised",  label: "Raised camera",   unseen: true  },
+  ];
+  const TASK_NAME = { Pick: "Pick-and-Place", White: "Whiteboard Wiping" };
+
+  document.querySelectorAll(".video-grid").forEach(panel => {
+    const task = panel.dataset.task;
+    panel.innerHTML = CONDITIONS.map(c => {
+      const file = `static/videos/${task}_${c.robot}_${c.cam}`;
+      const robotTag = c.unseen
+        ? `<span class="tag unseen">${c.robot} (unseen robot)</span>`
+        : `<span class="tag">${c.robot} (source robot)</span>`;
+      return `<div class="video-card">
+        <video src="${file}.mp4" poster="${file}.jpg" controls muted loop playsinline preload="none"
+               aria-label="${TASK_NAME[task]}, ${c.robot}, ${c.label}"></video>
+        <div class="meta">${robotTag}<span class="tag">${c.label}</span></div>
+      </div>`;
+    }).join("");
+  });
+
+  // Tabs
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      if (!on) panel.querySelectorAll("video").forEach(v => v.pause());
+    });
+  }));
+
+  // BibTeX copy
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+      btn.textContent = "Copied";
+    } catch (e) {
+      btn.textContent = "Select & copy";
+    }
+    setTimeout(() => (btn.textContent = "Copy"), 1500);
+  }));
+</script>
+</body>
+</html>
