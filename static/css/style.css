@@ -58,6 +58,8 @@ p { margin: 0 0 14px; }
 .authors { font-size: 1.1rem; margin-bottom: 4px; }
 .authors span { margin: 0 8px; white-space: nowrap; }
 .affil { color: var(--fg-muted); margin-bottom: 28px; }
+.affil span { display: inline-block; margin: 0 8px; }
+.affil .corr { font-size: .85rem; margin-top: 6px; }
 .venue { font-weight: 600; margin: 8px 0 22px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .btn {
